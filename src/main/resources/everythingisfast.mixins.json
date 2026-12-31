@@ -11,7 +11,9 @@
     "minecraft.model.ModelPartMixin",
     "minecraft.texture.NativeImageAccessor",
     "minecraft.texture.TextureAtlasMixin",
-    "minecraft.texture.SpriteContentsMixin"
+    "minecraft.texture.SpriteContentsMixin",
+    "mods.embeddium.ItemEntityRendererMixin",
+    "mods.embeddium.ChestRendererMixin"
   ],
   "injectors": {
     "defaultRequire": 1

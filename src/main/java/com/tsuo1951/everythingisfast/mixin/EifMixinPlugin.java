@@ -11,6 +11,10 @@ import java.util.Set;
 public final class EifMixinPlugin implements IMixinConfigPlugin {
     @Override
     public boolean shouldApplyMixin(String targetClassName, String mixinClassName) {
+        if (mixinClassName.startsWith("com.tsuo1951.everythingisfast.mixin.mods.embeddium.")) {
+            LoadingModList mods = LoadingModList.get();
+            return mods != null && mods.getModFileById("embeddium") != null;
+        }
         if (!mixinClassName.startsWith("com.tsuo1951.everythingisfast.mixin.minecraft.model.")) {
             return true;
         }
