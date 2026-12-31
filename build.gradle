@@ -98,6 +98,10 @@ tasks.named('processResources', ProcessResources) {
 
 // Example for how to get properties into the manifest for reading at runtime.
 tasks.named('jar', Jar) {
+    from('COPYING', 'COPYING.LESSER') {
+        into 'META-INF'
+    }
+
     manifest {
         attributes([
                 'Specification-Title'     : mod_id,
@@ -131,9 +135,6 @@ renamer.enableMixinRefmaps {
 // Creates a task named 'renameJar'
 renamer.classes(tasks.named('jar', Jar)) {
     
-    from('COPYING', 'COPYING.LESSER') {
-    into 'META-INF'
-    }
     
     archiveClassifier = ''
     mappings renamer.mixin.generatedMappings
