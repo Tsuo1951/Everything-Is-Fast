@@ -37,7 +37,6 @@ minecraft {
 
             //systemProperty 'forge.logging.markers', 'REGISTRIES'
 
-            args "-mixin.config=everythingisfast.mixins.json"
         }
 
         register('client') {
@@ -111,7 +110,6 @@ tasks.named('jar', Jar) {
                 'Implementation-Version'  : mod_version,
                 'Implementation-Vendor'   : mod_authors
         ])
-        attributes['MixinConfigs'] = "everythingisfast.mixins.json"
     }
     // This artifact will not be renamed. While this will not launch in production
     // the artifact may be helpful for other developers if your mod is used as a library.
@@ -127,9 +125,14 @@ tasks.named('jar', Jar) {
 renamer.mappings.from minecraft.dependency.toSrgFile
 
 // If you are choosing to use mixins, you must give Renamer the additional information for it to handle the refmaps.
-renamer.enableMixinRefmaps {
-    config "everythingisfast.mixins.json"
-    refMap = "everythingisfast.refmap.json"
+renamer.enableMixinRefmaps { mixin ->
+    mixin.config("${mod_id}.mixins.json")
+    mixin.refMap = "${mod_id}.refmap.json"
+    mixin.source(sourceSets.main)
+    mixin.jar(tasks.named('jar', Jar))
+    minecraft.runs.configureEach { runConfig ->
+        mixin.run(runConfig)
+    }
 }
 
 // Creates a task named 'renameJar'
