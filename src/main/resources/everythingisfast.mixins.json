@@ -2,13 +2,20 @@
   "required": true,
   "minVersion": "0.8",
   "package": "com.tsuo1951.everythingisfast.mixin",
+  "plugin": "com.tsuo1951.everythingisfast.mixin.EifMixinPlugin",
   "compatibilityLevel": "JAVA_17",
   "refmap": "everythingisfast.refmap.json",
   "mixins": [],
   "client": [
     "minecraft.texture.NativeImageAccessor",
     "minecraft.texture.TextureAtlasMixin",
-    "minecraft.texture.SpriteContentsMixin"
+    "minecraft.texture.SpriteContentsMixin",
+    "mods.embeddium.batch.BatchMixin",
+    "mods.embeddium.batch.StorageMixin",
+    "mods.embeddium.batch.CameraAccess",
+    "mods.embeddium.batch.ListAccess",
+    "mods.embeddium.batch.PassAccess",
+    "mods.embeddium.batch.RendererMixin"
   ],
   "injectors": {
     "defaultRequire": 1
