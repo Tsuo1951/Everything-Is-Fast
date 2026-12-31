@@ -97,7 +97,7 @@ tasks.named('processResources', ProcessResources) {
 
 // Example for how to get properties into the manifest for reading at runtime.
 tasks.named('jar', Jar) {
-    from('COPYING', 'COPYING.LESSER') {
+    from(['COPYING'], ['COPYING.LESSER']) {
         into 'META-INF'
     }
 
