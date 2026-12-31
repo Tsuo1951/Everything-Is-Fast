@@ -139,20 +139,6 @@ renamer.classes(tasks.named('jar', Jar)) {
     mappings renamer.mixin.generatedMappings
 }
 
-// Example configuration to allow publishing using the maven-publish plugin
-// We recommend publishing all of your artifacts to publicly accessible maven so that others can easily consume them as dependencies
-publishing {
-    repositories {
-        // Publishing to a local folder makes it easy to see exactly what you would publish to a real server
-        maven { url = layout.projectDirectory.dir('repo').asFile.toURI() }
-    }
-
-    publications.register('mavenJava', MavenPublication) {
-        from components.java // Publish the normal jar
-        artifact renameJar // Publish the renamed jar in addition
-    }
-}
-
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8' // Use the UTF-8 charset for Java compilation
 }
