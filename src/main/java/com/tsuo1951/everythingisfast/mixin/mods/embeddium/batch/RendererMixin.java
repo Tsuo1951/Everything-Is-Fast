@@ -21,7 +21,7 @@ abstract class RendererMixin {
             return;
         }
         PassAccess terrain = (PassAccess) pass;
-        if (terrain.eif$reverse() || terrain.eif$translucent()) {
+        if (terrain.eif$reverse() || terrain.eif$sorted()) {
             return;
         }
         CameraAccess view = (CameraAccess) camera;
