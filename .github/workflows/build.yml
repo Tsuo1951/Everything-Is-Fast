@@ -22,14 +22,10 @@ jobs:
           java-version: '17'
 
       - name: Build
-        timeout-minutes: 20
+        timeout-minutes: 10
         run: |
           chmod +x gradlew
-          for i in 1 2 3; do
-            ./gradlew build --no-daemon && exit 0
-            sleep 60
-          done
-          exit 1
+          ./gradlew build
 
       - name: Upload JAR
         uses: actions/upload-artifact@v7
